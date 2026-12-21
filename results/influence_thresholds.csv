@@ -1,0 +1,8 @@
+,Cutoff,Flagged
+Leverage,0.11667,9
+Studentized residual,|t| > 3,0
+Supplemental residual,|t| > 2 (supplemental),8
+Cook D,0.03333,6
+DFFITS,0.48305,7
+DFBETAS,0.18257,25
+COVRATIO,"[0.825, 1.175]",16

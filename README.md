@@ -1,100 +1,155 @@
 # Determinants of Military Expenditure Burden Across Countries
 
-**Cross-sectional econometric analysis | Reference year: 2023 | 120 countries**
+**Anshika Mittal · Cross-sectional econometric research · 2023**
 
-## Research question
+An empirical investigation of the economic, political and security factors associated with how much of a country's GDP is devoted to military expenditure.
 
-How are economic conditions, domestic political stability, regional military burden, population, arms imports and recorded armed-conflict involvement associated with the share of GDP allocated to military expenditure?
+[Research report (PDF in repository root)](./) · [Analysis notebook](notebooks/analysis.ipynb) · [Complete figure gallery](figures/README.md) · [Results and statistical tests](results/README.md) · [Data documentation](data/README.md)
 
-This project combines country-level economic, governance and security indicators to study differences in military expenditure burden. A constructed Neighbouring Military Expenditure Burden (NMEB) variable captures the regional security environment, while an interaction tests whether the association with arms imports differs by conflict status.
+| Countries | Reference year | Specifications screened | Final adjusted R² |
+| :---: | :---: | :---: | :---: |
+| **120** | **2023** | **159** | **0.2786** |
 
-![Military expenditure burden and arms imports by conflict status](figures/interaction.png)
+## 1. Research question and key finding
 
-*Fitted values on the Box–Cox outcome scale, with 95% confidence intervals for fitted means. Other controls are fixed at their sample medians. Source: author’s calculations using SIPRI, World Bank, UCDP/PRIO and Natural Earth data.*
+How are economic conditions, political stability, regional military expenditure, population, arms imports and conflict status associated with national military expenditure burden?
 
-## Data and variables
+The analysis finds a positive conditional association between arms imports and military burden, but a smaller estimated association in countries with recorded conflict involvement. The relationship remains statistically distinguishable across groups using HC3-robust inference.
 
-The analytical sample contains 120 country observations with complete analysis variables. Military expenditure is measured as a percentage of GDP. Candidate regressors include GDP per capita, real GDP growth, political stability, NMEB, population, arms imports in million trend-indicator values (TIV), and a binary conflict indicator. TIV is a measure of arms-transfer volume, not expenditure in dollars.
+![Fitted military expenditure burden by arms imports and conflict status](figures/interaction.png)
 
-- **NMEB:** 100 × aggregate military expenditure of observed land neighbours in current US dollars / aggregate GDP of those neighbours in current US dollars. The minimum count-based neighbour data coverage is 70%; missing observations are not treated as zero.
-- **Conflict:** 1 for a country recorded as a primary party to at least one qualifying state-based armed conflict in 2023 (UCDP/PRIO ACD v26.1); 0 otherwise. The classification uses the UCDP threshold of 25 battle-related deaths per dyad-year.
+*Figure: adjusted fitted means on the Box–Cox outcome scale, with 95% confidence bands. Other regressors are held at their sample medians. The slopes are associations, not causal effects.*
 
-The [data documentation](data/README.md) contains the variable mapping, specific indicator links, input schema and data access restrictions.
+## 2. Data and variable construction
 
-## Econometric workflow
+The study uses a complete-case cross-section of 120 countries. The dependent variable is military expenditure as a percentage of GDP.
 
-1. Validate the fixed analytical sample and examine descriptive statistics and distributions.
-2. Estimate a baseline multiple linear regression and examine functional form, residuals and partial relationships.
-3. Consider log predictors, square-root arms imports, log and Box–Cox outcomes, and the conflict–arms interaction.
-4. Compare candidate specifications and use subset criteria on a common transformed outcome, preserving the interaction hierarchy.
-5. Assess residual normality, heteroskedasticity, collinearity, leverage and influence; compare conventional and HC3-robust inference.
-6. Interpret the selected model and examine sensitivity to influential observations.
+| Variable | Definition | Source |
+| --- | --- | --- |
+| Military expenditure burden | Military expenditure (% of GDP) | SIPRI |
+| GDP per capita | GDP per capita (current US$) | World Bank WDI |
+| GDP growth | Real GDP growth (annual %) | World Bank WDI |
+| Political stability | Political Stability and Absence of Violence/Terrorism estimate | World Bank WGI |
+| NMEB | GDP-weighted aggregate military burden of observed land neighbours (%) | SIPRI, World Bank, Natural Earth |
+| Population | Total population | World Bank WDI |
+| Arms imports | Arms-import volume in million trend-indicator values (TIV) | SIPRI |
+| Conflict | Binary indicator of qualifying state-based conflict involvement | UCDP/PRIO |
 
-![Distributions of the study variables](figures/distributions.png)
+**Neighbouring Military Expenditure Burden (NMEB).** Calculated as 100 × the sum of military expenditure in current US dollars across observed land neighbours, divided by the sum of those neighbours' GDP in current US dollars. Minimum count-based data coverage is 70%; missing neighbour values are not treated as zero.
 
-*Exploratory analysis of the 2023 sample, including distributions and the binary conflict measure.*
+**Conflict.** Equals 1 if a country is recorded as a primary party in a qualifying state-based armed conflict in 2023, and 0 otherwise (UCDP/PRIO ACD v26.1; 25 battle-related deaths per dyad-year). TIV measures arms-transfer volume rather than dollar expenditure.
 
-## Selected model and findings
+See the [data dictionary, links and input schema](data/README.md).
 
-The final specification uses a Box–Cox transformation of military expenditure burden (lambda = 0.3478), with political stability, log NMEB, log population, square-root arms imports, conflict and the conflict–arms interaction as predictors.
+## 3. Exploratory data analysis
 
-| Model statistic | Result |
-| --- | ---: |
-| Observations | 120 |
-| R² (transformed outcome) | 0.3150 |
-| Adjusted R² | 0.2786 |
-| Overall F statistic (6, 113 df) | 8.6602 |
-| Overall F-test p-value | 9.38 × 10⁻⁸ |
+![Distributions of the outcome and seven candidate explanatory variables](figures/distributions.png)
 
-| Predictor | Coefficient | Conventional p-value | HC3 p-value |
+Military burden and several economic or security measures are right-skewed. The distributional review, scatterplots and correlations motivate transformations and a closer examination of functional form.
+
+[Descriptive statistics](results/descriptive_statistics.csv) · [Conflict-group boxplot](figures/conflict_boxplot.png) · [Bivariate relationships](figures/bivariate_scatter.png) · [Correlation matrix](figures/correlation.png)
+
+## 4. Econometric methodology and transformation
+
+The workflow progresses from an additive OLS specification to transformed predictors, an arms-imports-by-conflict interaction, alternative dependent-variable transformations and a hierarchical model-selection exercise.
+
+![Original, log and Box–Cox transformations of the dependent variable](figures/outcome_transformations.png)
+
+The selected outcome transformation is Box–Cox with λ = 0.3478. Log GDP per capita, log NMEB, log population and square-root arms imports are evaluated alongside the original-scale variables, using functional-form tests and partial relationships.
+
+[Predictor transformations](figures/predictor_transformations.png) · [Box–Cox likelihood profile](figures/boxcox_profile.png) · [Baseline component-plus-residual plots](figures/baseline_ccpr.png) · [Transformed added-variable plots](figures/partial_regression.png) · [Functional-form tests](results/functional_form_tests.csv)
+
+## 5. Model selection
+
+![Model selection across 159 hierarchical subset specifications](figures/model_selection.png)
+
+The models on the common Box–Cox outcome scale are screened using adjusted R², Mallows' Cp, AIC and BIC, preserving the interaction hierarchy. GDP per capita and GDP growth are omitted in the selected six-predictor model. Unadjusted information criteria across different outcome scales are not directly comparable.
+
+[Model comparison](results/model_comparison.csv) · [Best model by size](results/best_by_model_size.csv)
+
+## 6. Final model and inference
+
+The final specification regresses the Box–Cox-transformed military expenditure burden on political stability, log NMEB, log population, square-root arms imports, conflict and the conflict × square-root arms imports interaction.
+
+| Observations | R² | Adjusted R² | Overall F (6, 113 df) | Overall F-test p-value |
+| :---: | :---: | :---: | :---: | :---: |
+| 120 | 0.3150 | 0.2786 | 8.6602 | 9.38 × 10⁻⁸ |
+
+![Selected-model coefficients with HC3 95 percent confidence intervals](figures/robust_coefficients.png)
+
+| Predictor | Estimate | OLS p-value | HC3 p-value |
 | --- | ---: | ---: | ---: |
-| Political stability | -0.2085 | 0.0533 | 0.1012 |
+| Political stability | −0.2085 | 0.0533 | 0.1012 |
 | ln(NMEB) | 0.1946 | 0.0309 | 0.0537 |
-| ln(Population) | -0.2054 | 0.0003 | 0.00004 |
-| √(Arms imports) | 0.0556 | 0.000003 | 0.000001 |
-| Conflict | 0.6704 | 0.0050 | 0.0167 |
-| Conflict × √(Arms imports) | -0.0355 | 0.0159 | 0.0063 |
+| ln(Population) | −0.2054 | 0.0003 | **0.000039** |
+| √(Arms imports) | 0.0556 | 0.000003 | **0.00000055** |
+| Conflict | 0.6704 | 0.0050 | **0.0167** |
+| Conflict × √(Arms imports) | −0.0355 | 0.0159 | **0.0063** |
 
-- Population shows a negative conditional association with transformed military burden, while arms imports show a positive association for the no-conflict group.
-- The estimated arms-import slope is smaller in the conflict group. The interaction is statistically distinguishable from zero under HC3 inference; this does not establish causality.
-- NMEB is positive and significant under conventional inference but borderline at the 5% level under HC3. Political stability is not significant at 5%.
-- Results are conditional on the selected sample and functional form. A single-year observational design cannot establish causal effects; spatial dependence and omitted variables remain possible.
+Bold HC3 p-values indicate significance at the 5% level. Coefficients are on the transformed outcome scale and are not percentage-point effects.
 
-See [model comparison](results/model_comparison.csv), [selected-model coefficients](results/selected_model_coefficients.csv), [HC3 inference](results/robust_inference.csv), and other [aggregate results](results/).
+- **Population:** negative conditional association, statistically significant under both conventional and robust inference.
+- **Arms imports:** positive estimated slope for countries without recorded conflict (0.0556; HC3 p < 0.001). The slope for the conflict group is 0.0201 (HC3 p = 0.0447). The difference in estimated slopes has HC3 p = 0.0063.
+- **Conflict:** positive estimated main effect at zero arms imports; the interaction means that the conflict-group difference depends on imports.
+- **Regional burden:** NMEB has a positive coefficient, although its HC3 p-value is just above 0.05.
+- **Political stability:** negative point estimate, not statistically significant at the 5% level under HC3 inference.
 
-## Repository contents
+[Selected-model coefficients](results/selected_model_coefficients.csv) · [Classical and robust inference](results/robust_inference.csv) · [HC3 interaction contrasts](results/interaction_slopes_HC3.csv)
 
-| Path | Purpose |
+## 7. Model diagnostics
+
+![Comparative residual histograms and normal Q–Q plots](figures/residual_normality.png)
+
+![Residual-versus-fitted and scale-location diagnostics across specifications](figures/residual_diagnostics.png)
+
+The selected Box–Cox model does not reject normality in the reported tests (Shapiro–Wilk p = 0.1914) or constant variance in the reported heteroskedasticity tests (classic Breusch–Pagan p = 0.5615). The selected-model Ramsey RESET with powers 2 and 3 also does not reject the specification (p = 0.4385). These results are diagnostic evidence, not proof that all assumptions hold. HC3 inference is retained.
+
+[Normality tests](results/normality_tests.csv) · [Heteroskedasticity tests](results/heteroskedasticity_tests.csv) · [VIF](results/vif.csv) · [Selected-regressor correlations](figures/selected_correlation.png)
+
+## 8. Influence analysis and sensitivity
+
+![Leverage, Cook's distance, DFFITS and externally studentized residual diagnostics](figures/influence_ranked.png)
+
+Influence is assessed using leverage, studentized residuals, Cook's distance, DFFITS, DFBETAS and COVRATIO. Six observations exceed the Cook's distance screening threshold of 4/120. A 114-observation sensitivity fit preserves the coefficient signs, but the conventional p-value for the conflict main effect rises above 0.05. The full 120-country model remains the primary result.
+
+[Leverage vs. studentized residuals](figures/leverage_residuals.png) · [DFBETAS heatmap](figures/dfbetas_heatmap.png) · [Maximum DFBETAS](figures/max_dfbetas.png) · [COVRATIO](figures/covratio.png) · [Sensitivity results](results/sensitivity_coefficients.csv)
+
+## 9. Limitations
+
+The analysis identifies conditional associations using a single-year observational cross-section; it cannot establish causation. Simultaneity, omitted variables, spatial dependence and model-selection uncertainty remain possible. Results are conditional on the prepared sample and transformations.
+
+## 10. Repository guide and reproduction
+
+| Location | Contents |
 | --- | --- |
-| [notebooks/analysis.ipynb](notebooks/analysis.ipynb) | Google Colab / Jupyter notebook, organised by analysis stage |
-| [scripts/analysis.py](scripts/analysis.py) | Standalone Python implementation |
-| [figures/](figures/) | Selected charts illustrating the EDA, model selection and interpretation |
-| [results/](results/) | Aggregate descriptive statistics, model estimates and tests |
-| [data/README.md](data/README.md) | Input schema, source links and access instructions |
-| [requirements.txt](requirements.txt) | Python dependencies (tested versions) |
+| [Full figure gallery](figures/README.md) | 22 charts, grouped by analytical stage |
+| [Results](results/README.md) | Aggregate statistics, model estimates, tests and sensitivity tables |
+| [Analysis notebook](notebooks/analysis.ipynb) | Step-by-step Google Colab / Jupyter workflow |
+| [Python script](scripts/analysis.py) | Reproducible econometric analysis |
+| [Coefficient figure script](scripts/plot_robust_coefficients.py) | Regenerates the HC3 coefficient chart from aggregate results |
+| [Data documentation](data/README.md) | Sources, variable definitions and authorised input schema |
+| [Dependencies](requirements.txt) | Tested Python package versions |
 
-## Reproducing the analysis
+For Colab, open the notebook and upload an authorised copy of `Military_Expenditure_Analytical_Sample_2023.csv` when prompted. Run all cells in order.
 
-The prepared analytical CSV is not redistributed in this repository. Once you have an authorised copy named `Military_Expenditure_Analytical_Sample_2023.csv`, run the notebook in [Google Colab](https://colab.research.google.com/) and upload the CSV when prompted. Run cells in order to regenerate tables and figures.
-
-Alternatively, use Python 3.12 from the repository root:
+For local reproduction (Python 3.12, from the repository root):
 
 ```bash
 python -m pip install -r requirements.txt
-# Put the authorised CSV in data/ or in the repository root.
+# Place the authorised CSV in data/ or the repository root.
 python scripts/analysis.py
+python scripts/plot_robust_coefficients.py
 ```
 
-The script also accepts the absolute input path via the environment variable `MILITARY_SAMPLE_PATH`. Output is written to `military_expenditure_report_outputs/` and an output ZIP. These are excluded from version control because regenerated outputs can contain individual records.
+The analysis script also accepts the input path via `MILITARY_SAMPLE_PATH`. Full outputs are written to `military_expenditure_report_outputs/` and a ZIP; those regenerated outputs are excluded from version control because they may contain individual records.
 
-The code reproduces the econometric analysis **conditional on the previously prepared sample**. It does not rebuild the original geographic neighbour matrix or all source merges. The exact original geographic boundary version, border-length cutoff and some source release vintages were not recorded in the available project documentation.
+The code reproduces the analysis conditional on the prepared sample; it does not reconstruct all original source merges or the geographic neighbour matrix. The exact original geographic boundary version, border-length cutoff and some source release vintages were not documented. The analytical CSV is not redistributed here.
 
-## Sources and data acknowledgement
+## 11. Sources and acknowledgements
 
-- Information from the Stockholm International Peace Research Institute (SIPRI) Military Expenditure Database, https://doi.org/10.55163/CQGC9685.
-- Information from the Stockholm International Peace Research Institute (SIPRI), [Arms Transfers Database](https://www.sipri.org/databases/armstransfers).
+- Stockholm International Peace Research Institute (SIPRI), [Military Expenditure Database](https://doi.org/10.55163/CQGC9685) and [Arms Transfers Database](https://www.sipri.org/databases/armstransfers).
 - World Bank, [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) and [Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators).
-- Uppsala Conflict Data Program and PRIO, [UCDP/PRIO Armed Conflict Dataset](https://ucdp.uu.se/downloads/), version 26.1. See Gleditsch et al. (2002), [DOI](https://doi.org/10.1177/0022343302039005007), and Davies, Pettersson & Öberg (2026), [DOI](https://doi.org/10.1093/jopres/xjag046).
+- [UCDP/PRIO Armed Conflict Dataset](https://ucdp.uu.se/downloads/), version 26.1. Gleditsch et al. (2002), [DOI](https://doi.org/10.1177/0022343302039005007); Davies, Pettersson & Öberg (2026), [DOI](https://doi.org/10.1093/jopres/xjag046).
 - Natural Earth, [country boundary data](https://www.naturalearthdata.com/).
 
-Third-party data remain subject to the originating providers’ terms. This repository includes analytical code, aggregate outputs and visualisations rather than the raw data. No open-source license is asserted over third-party materials.
+All figures and statistical results are the author's calculations using the above sources. Third-party data remain subject to their originating providers' terms. No open-source licence is asserted over third-party materials.
