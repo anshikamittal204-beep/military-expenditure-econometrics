@@ -1,0 +1,31 @@
+Model,Test,Statistic,p,Decision
+Raw additive,Shapiro–Wilk,0.9116598845347303,8.141114271005575e-07,Reject
+Raw additive,Anderson–Darling (MC),2.487422865805783,4.999750012499375e-05,Reject
+Raw additive,Lilliefors (MC),0.12239484455849048,0.00039998000099995,Reject
+Raw additive,Jarque–Bera,105.0914195291578,1.5124749885407527e-23,Reject
+Raw additive,D’Agostino omnibus,42.907711311779806,4.816248348471195e-10,Reject
+Transformed X,Shapiro–Wilk,0.9097455410641564,6.39950215329947e-07,Reject
+Transformed X,Anderson–Darling (MC),2.124819876697998,0.00014999250037498125,Reject
+Transformed X,Lilliefors (MC),0.1091222841248668,0.0015499225038748063,Reject
+Transformed X,Jarque–Bera,114.24749030061233,1.5540775816561879e-25,Reject
+Transformed X,D’Agostino omnibus,44.48221486380855,2.1918446561640618e-10,Reject
+Interaction (level Y),Shapiro–Wilk,0.9065258913225012,4.2968167367372413e-07,Reject
+Interaction (level Y),Anderson–Darling (MC),2.2035816844537948,9.99950002499875e-05,Reject
+Interaction (level Y),Lilliefors (MC),0.10563846066503235,0.002449877506124694,Reject
+Interaction (level Y),Jarque–Bera,104.08477009373534,2.5019541636564126e-23,Reject
+Interaction (level Y),D’Agostino omnibus,43.251783263356195,4.0550349165184896e-10,Reject
+Log Y + interaction,Shapiro–Wilk,0.9358298033020522,2.264805177300502e-05,Reject
+Log Y + interaction,Anderson–Darling (MC),1.1285673535887781,0.005349732513374331,Reject
+Log Y + interaction,Lilliefors (MC),0.0717503956992449,0.13244337783110843,Do not reject
+Log Y + interaction,Jarque–Bera,85.31749221623073,2.9753767176768235e-19,Reject
+Log Y + interaction,D’Agostino omnibus,35.83189301823467,1.6565452099428395e-08,Reject
+Box–Cox full,Shapiro–Wilk,0.9836463773600963,0.15485738994562082,Do not reject
+Box–Cox full,Anderson–Darling (MC),0.4463480598265761,0.2807359632018399,Do not reject
+Box–Cox full,Lilliefors (MC),0.04921211376459718,0.6820158992050398,Do not reject
+Box–Cox full,Jarque–Bera,2.218878752003003,0.32974377153743767,Do not reject
+Box–Cox full,D’Agostino omnibus,2.4124244705527342,0.29932892241128906,Do not reject
+Box–Cox selected,Shapiro–Wilk,0.9846590815629934,0.19144034144019623,Do not reject
+Box–Cox selected,Anderson–Darling (MC),0.3983184056011879,0.367981600919954,Do not reject
+Box–Cox selected,Lilliefors (MC),0.047010032153711245,0.7503124843757812,Do not reject
+Box–Cox selected,Jarque–Bera,1.8515874451662464,0.3962168080062272,Do not reject
+Box–Cox selected,D’Agostino omnibus,2.144625972251217,0.3422160603014079,Do not reject

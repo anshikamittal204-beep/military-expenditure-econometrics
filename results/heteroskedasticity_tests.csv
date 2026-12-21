@@ -1,0 +1,31 @@
+Model,Test,Statistic,p,Decision
+Raw additive,Classic Breusch–Pagan,27.553506646365637,0.00026484835668846076,Reject
+Raw additive,Koenker BP,9.774969455478217,0.20168843893576266,Do not reject
+Raw additive,White,43.31596870935819,0.1314221701293466,Do not reject
+Raw additive,"Goldfeld–Quandt (GDPpc, two-sided)",0.822063939754392,0.48235818831914146,Do not reject
+Raw additive,Bartlett (3 fitted groups),27.489022630007476,1.0735804131253096e-06,Reject
+Transformed X,Classic Breusch–Pagan,18.635906842192632,0.009407740379123952,Reject
+Transformed X,Koenker BP,6.386591420381684,0.49540204430264845,Do not reject
+Transformed X,White,35.29165273785415,0.4069489997044464,Do not reject
+Transformed X,"Goldfeld–Quandt (GDPpc, two-sided)",0.8505605361897901,0.5615912454450138,Do not reject
+Transformed X,Bartlett (3 fitted groups),24.073389568787345,5.922838282249165e-06,Reject
+Interaction (level Y),Classic Breusch–Pagan,19.294832775019035,0.013359966452599351,Reject
+Interaction (level Y),Koenker BP,6.922381971874807,0.5450298268458486,Do not reject
+Interaction (level Y),White,38.37398773417668,0.5435731219142621,Do not reject
+Interaction (level Y),"Goldfeld–Quandt (GDPpc, two-sided)",0.8208321743857593,0.4833174487353611,Do not reject
+Interaction (level Y),Bartlett (3 fitted groups),15.074485116413078,0.0005328649419047095,Reject
+Log Y + interaction,Classic Breusch–Pagan,19.677998528476184,0.011625415636059924,Reject
+Log Y + interaction,Koenker BP,7.261510763703298,0.5086984927951412,Do not reject
+Log Y + interaction,White,40.555597332281025,0.44576434373647794,Do not reject
+Log Y + interaction,"Goldfeld–Quandt (GDPpc, two-sided)",0.5008125643090711,0.014956358635062231,Reject
+Log Y + interaction,Bartlett (3 fitted groups),7.3501874199568835,0.025347030141780084,Reject
+Box–Cox full,Classic Breusch–Pagan,5.745292549480945,0.6757382000815721,Do not reject
+Box–Cox full,Koenker BP,4.31209040916027,0.8279252047292299,Do not reject
+Box–Cox full,White,32.05256457003287,0.8104068945558031,Do not reject
+Box–Cox full,"Goldfeld–Quandt (GDPpc, two-sided)",0.6701738872587064,0.15636693986423922,Do not reject
+Box–Cox full,Bartlett (3 fitted groups),1.1805354302191957,0.5541789028076493,Do not reject
+Box–Cox selected,Classic Breusch–Pagan,4.8632724235582625,0.5614654524649101,Do not reject
+Box–Cox selected,Koenker BP,3.729030166743712,0.7132902016177234,Do not reject
+Box–Cox selected,White,19.129562363794403,0.6936794443542275,Do not reject
+Box–Cox selected,"Goldfeld–Quandt (GDPpc, two-sided)",0.6886708856149204,0.17783407133153337,Do not reject
+Box–Cox selected,Bartlett (3 fitted groups),0.6162626371508698,0.7348188163128138,Do not reject
